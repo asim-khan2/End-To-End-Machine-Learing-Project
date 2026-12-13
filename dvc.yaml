@@ -19,3 +19,14 @@ stages:
       - schema.yaml
     outs:
       - artifacts/data_validation/status.txt
+
+  data_transformation:
+    cmd: python src/mlProject/pipeline/stage_03_data_transformation.py
+    deps:
+      - src/mlProject/pipeline/stage_03_data_transformation.py
+      - src/mlProject/components/data_transformation.py
+      - artifacts/data_ingestion/winequality-red.csv
+      - config/config.yaml
+    outs:
+      - artifacts/data_transfromation/train.csv
+      - artifacts/data_transfromation/test.csv
