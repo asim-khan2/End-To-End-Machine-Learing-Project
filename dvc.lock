@@ -5,8 +5,8 @@ stages:
     deps:
     - path: config/config.yaml
       hash: md5
-      md5: 83f3a26d29f993d364d2cc5d4f3524e2
-      size: 269
+      md5: ce5834cdc36954b9435b20a94fc2790c
+      size: 446
     - path: src\mlProject\pipeline\stage_01_data_ingestion.py
       hash: md5
       md5: 4764e9527566a583959c638f1dd6c177
@@ -16,3 +16,31 @@ stages:
       hash: md5
       md5: 6a883fd98624e18c0b7ce251f4fab4fb
       size: 100951
+  data_validation:
+    cmd: python src/mlProject/pipeline/stage_02_data_validation.py
+    deps:
+    - path: artifacts/data_ingestion/winequality-red.csv
+      hash: md5
+      md5: 6a883fd98624e18c0b7ce251f4fab4fb
+      size: 100951
+    - path: config/config.yaml
+      hash: md5
+      md5: ce5834cdc36954b9435b20a94fc2790c
+      size: 446
+    - path: schema.yaml
+      hash: md5
+      md5: 13464495badfe5834912297a97285e6d
+      size: 337
+    - path: src/mlProject/components/data_validation.py
+      hash: md5
+      md5: 23fd85cd83b59429be1972e740749465
+      size: 1261
+    - path: src/mlProject/pipeline/stage_02_data_validation.py
+      hash: md5
+      md5: 43960112c6440880e4f15f5db22f9983
+      size: 1164
+    outs:
+    - path: artifacts/data_validation/status.txt
+      hash: md5
+      md5: 13be38da41ea758b45448535dffff6d4
+      size: 23

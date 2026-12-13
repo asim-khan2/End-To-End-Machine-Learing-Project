@@ -1,7 +1,8 @@
 from mlProject.constants import *
 import sys
 from mlProject.exception.exception import MlProjectException
-from mlProject.entity.config_entity import DataIngestionConfig
+from mlProject.entity.config_entity import (DataIngestionConfig,
+                                            DataValidationConfig,)
 from mlProject.utils.common import read_yaml,create_directories
 
 class ConfigurationManager:
@@ -31,5 +32,22 @@ class ConfigurationManager:
             )
 
             return data_ingestion_config
+        except Exception as e:
+            raise MlProjectException(e,sys)
+
+    def get_data_validation_config(self,) -> DataValidationConfig:
+        try:
+            config = self.config.data_validation
+            schema = self.schema.COLUMNS
+
+            create_directories([config.root_dir])
+
+            data_validation_config = DataValidationConfig(
+                root_dir=config.root_dir,
+                unzip_data_dir=config.unzip_data_dir,
+                STATUS_FILE=config.STATUS_FILE,
+                all_schema=schema
+            )
+            return data_validation_config
         except Exception as e:
             raise MlProjectException(e,sys)
