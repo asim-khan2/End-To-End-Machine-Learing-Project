@@ -3,7 +3,8 @@ import sys
 from mlProject.exception.exception import MlProjectException
 from mlProject.entity.config_entity import (DataIngestionConfig,
                                             DataValidationConfig,
-                                            DataTransformationConfig,)
+                                            DataTransformationConfig,
+                                            ModelTrainerConfig,)
 from mlProject.utils.common import read_yaml,create_directories
 
 class ConfigurationManager:
@@ -64,6 +65,28 @@ class ConfigurationManager:
                     data_path=Path(config.data_path)
                 )
                 return data_transformation_config
+            except Exception as e:
+                raise MlProjectException(e,sys)
+
+    def get_model_trainer_config(self) -> ModelTrainerConfig:
+            try:
+                config = self.config.model_trainer
+                params = self.params.ElasticNet
+                schema = self.schema.TARGET_COLUMN
+    
+                create_directories([config.root_dir])
+    
+                model_trainer_config = ModelTrainerConfig(
+                    root_dir=Path(config.root_dir),
+                    trian_data_path=Path(config.train_data_path),
+                    test_data_path=Path(config.test_data_path),
+                    model_name=str(config.model_name),
+                    alpha=float(params.alpha),
+                    l1_ratio=float(params.l1_ratio),
+                    target_column=str(schema.name)
+                )
+    
+                return model_trainer_config
             except Exception as e:
                 raise MlProjectException(e,sys)
     

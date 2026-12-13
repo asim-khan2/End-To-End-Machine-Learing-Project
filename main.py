@@ -4,6 +4,7 @@ from mlProject.pipeline.stage_01_data_ingestion import DataIngestionPipeline
 from mlProject.exception.exception import MlProjectException
 from mlProject.pipeline.stage_02_data_validation import DataValidationPipeline
 from mlProject.pipeline.stage_03_data_transformation import DataTransfromationPipeline
+from mlProject.pipeline.stage_04_model_trainer import ModelTrainerPipeline
 
 STAGE_NAME = "data ingestion"
 try:
@@ -29,12 +30,23 @@ except Exception as e:
 
 STAGE_NAME = "data transformation"
 
-if __name__ == "__main__":
-    try:
-        logger.info(f">>>>> stage {STAGE_NAME} start <<<<<")
-        obj = DataTransfromationPipeline()
-        obj.main()
-        logger.info(f">>>>> stage {STAGE_NAME} completed <<<<<")
-    except Exception as e:
-        logger.exception(e)
-        raise MlProjectException(e, sys)
+
+try:
+    logger.info(f">>>>> stage {STAGE_NAME} start <<<<<")
+    obj = DataTransfromationPipeline()
+    obj.main()
+    logger.info(f">>>>> stage {STAGE_NAME} completed <<<<<")
+except Exception as e:
+    logger.exception(e)
+    raise MlProjectException(e, sys)
+
+STAGE_NAME = "model trainer"
+
+try:
+     logger.info(f">>>>> stage {STAGE_NAME} start <<<<<")
+     obj = ModelTrainerPipeline()
+     obj.main()
+     logger.info(f">>>>> stage {STAGE_NAME} completed <<<<<")
+except Exception as e:
+     raise MlProjectException(e,sys)
+
