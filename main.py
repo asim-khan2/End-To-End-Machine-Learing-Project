@@ -5,6 +5,7 @@ from mlProject.exception.exception import MlProjectException
 from mlProject.pipeline.stage_02_data_validation import DataValidationPipeline
 from mlProject.pipeline.stage_03_data_transformation import DataTransfromationPipeline
 from mlProject.pipeline.stage_04_model_trainer import ModelTrainerPipeline
+from mlProject.pipeline.stage_05_model_evaluation import ModelEvaluationPipeline
 
 STAGE_NAME = "data ingestion"
 try:
@@ -50,3 +51,13 @@ try:
 except Exception as e:
      raise MlProjectException(e,sys)
 
+
+STAGE_NAME = "model evaluation"
+
+try:
+    logger.info(f">>>>> stage {STAGE_NAME} start <<<<<")
+    obj = ModelEvaluationPipeline()
+    obj.main()
+    logger.info(f">>>>> stage {STAGE_NAME} completed <<<<<")
+except Exception as e:
+    raise MlProjectException(e,sys)

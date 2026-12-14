@@ -4,7 +4,8 @@ from mlProject.exception.exception import MlProjectException
 from mlProject.entity.config_entity import (DataIngestionConfig,
                                             DataValidationConfig,
                                             DataTransformationConfig,
-                                            ModelTrainerConfig,)
+                                            ModelTrainerConfig,
+                                            ModelEvaluationConfig)
 from mlProject.utils.common import read_yaml,create_directories
 
 class ConfigurationManager:
@@ -89,4 +90,27 @@ class ConfigurationManager:
                 return model_trainer_config
             except Exception as e:
                 raise MlProjectException(e,sys)
+
+    def get_model_evaluation_config(self)->ModelEvaluationConfig:
+            try:
+                config = self.config.model_evaluation
+                params = self.params
+                schema = self.schema.TARGET_COLUMN
+    
+                create_directories([config.root_dir])
+    
+                model_evaluation_config = ModelEvaluationConfig(
+                    root_dir=Path(config.root_dir),
+                    test_data_path=Path(config.test_data_path),
+                    model_path=Path(config.model_path),
+                    metric_file_name=Path(config.metric_file_name),
+                    all_params=dict(params.ElasticNet),
+                    target_column=str(schema.name),
+                    #mlflow_uri= "<ulr of dagshub>" ##if you have the dagshub url you can past here
+                )
+    
+                return model_evaluation_config
+            except Exception as e:
+                raise MlProjectException(e,sys)
+        
     

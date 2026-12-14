@@ -42,3 +42,16 @@ stages:
       - params.yaml
     outs:
      - artifacts/model_trainer/model.joblib
+
+  model_evaluation:
+    cmd: python src\mlProject\pipeline\stage_05_model_evaluation.py
+    deps:
+      - src\mlProject\pipeline\stage_05_model_evaluation.py
+      - src/mlProject/components/model_evaluation.py
+      - artifacts/data_transfromation/test.csv
+      - artifacts/model_trainer/model.joblib
+      - config/config.yaml
+      - params.yaml
+      - schema.yaml
+    outs:
+      - artifacts/model_evaluation/metrics.json
