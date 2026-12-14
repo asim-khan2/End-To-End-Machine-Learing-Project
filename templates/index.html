@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wine Quality Predictor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+{% set groups = [
+ ('Acidity', 'What makes a wine taste fresh or sharp.', [
+  ('fixed_acidity','Fixed acidity','g/L',4,16,0.1,8.3),
+  ('volatile_acidity','Volatile acidity','g/L',0.1,1.6,0.01,0.53),
+  ('citric_acid','Citric acid','g/L',0,1,0.01,0.27),
+  ('pH','pH','',2.7,4,0.01,3.31)]),
+ ('Body', 'Sweetness, saltiness and strength.', [
+  ('residual_sugar','Residual sugar','g/L',0.9,16,0.1,2.5),
+  ('chlorides','Chlorides','g/L',0.01,0.62,0.001,0.087),
+  ('density','Density','g/cm³',0.990,1.004,0.0001,0.9967),
+  ('alcohol','Alcohol','% vol',8.4,15,0.1,10.4)]),
+ ('Preservatives', 'Sulfur compounds that keep wine stable.', [
+  ('free_sulfur_dioxide','Free sulfur dioxide','mg/L',1,72,1,16),
+  ('total_sulfur_dioxide','Total sulfur dioxide','mg/L',6,290,1,46),
+  ('sulphates','Sulphates','g/L',0.3,2,0.01,0.66)])
+] %}
+<main class="wrap">
+  <aside class="stage">
+    <div class="stage-in">
+      {% include "_glass.html" %}
+      <p class="cap">The glass is a toy: its level follows alcohol, its colour follows pH.</p>
+    </div>
+  </aside>
+
+  <section class="panel">
+    <h1>How good is this wine?</h1>
+    <p class="lead">Enter the lab numbers or drag the sliders. The model estimates a quality score out of 10.</p>
+
+    <div class="presets" role="group" aria-label="Starting points">
+      <span>Start from</span>
+      <button type="button" class="preset" data-preset="typical">Typical red</button>
+      <button type="button" class="preset" data-preset="crisp">Light and crisp</button>
+      <button type="button" class="preset" data-preset="bold">Bold and structured</button>
+    </div>
+
+    <form id="wine-form" action="/predict" method="POST">
+      {% for title, note, fields in groups %}
+      <fieldset class="group">
+        <legend>{{ title }}</legend>
+        <p class="note">{{ note }}</p>
+        {% for n,l,u,mn,mx,st,df in fields %}
+        <div class="field">
+          <label for="{{ n }}">{{ l }}</label>
+          <div class="num"><input type="number" id="{{ n }}" name="{{ n }}" step="any" value="{{ df }}" inputmode="decimal" required><span>{{ u }}</span></div>
+          <input type="range" data-for="{{ n }}" min="{{ mn }}" max="{{ mx }}" step="{{ st }}" value="{{ df }}" aria-label="{{ l }} slider">
+        </div>
+        {% endfor %}
+      </fieldset>
+      {% endfor %}
+      <button type="submit" class="cta">Predict quality</button>
+    </form>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your wine's score</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<main class="wrap">
+  <aside class="stage"><div class="stage-in">{% include "_glass.html" %}</div></aside>
+  <section class="panel result" id="result" data-raw="{{ prediction }}">
+    <p class="lead">Predicted quality</p>
+    <p class="score"><span id="score">{{ prediction }}</span><small>/ 10</small></p>
+    <h1 id="verdict"></h1>
+    <p class="lead" id="blurb"></p>
+    <div class="scale" aria-hidden="true">
+      <div class="bar"></div><div class="marker" id="marker"></div>
+      <div class="ticks"><span>0</span><span>5</span><span>10</span></div>
+    </div>
+    <p class="note">Most wines in the training data scored between 5 and 7, so expect your result to land there too.</p>
+    <a class="cta link" href="/predict">Test another wine</a>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
